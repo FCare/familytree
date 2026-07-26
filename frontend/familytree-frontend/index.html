@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbre familial</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Arbre familial</h1>
+  <div id="reprocess-panel">
+    <button id="reprocess-btn">Relancer le traitement</button>
+    <span id="reprocess-status"></span>
+  </div>
+</header>
+
+<main>
+  <section id="search-panel">
+    <select id="person-select">
+      <option value="">— Choisir une personne —</option>
+    </select>
+    <div id="person-photos"></div>
+  </section>
+
+  <section id="person-panel">
+    <div id="person-empty">Sélectionnez une personne pour voir ses relations.</div>
+    <div id="person-detail" class="hidden">
+      <h2 id="person-name"></h2>
+      <div id="person-meta"></div>
+      <div id="birth-date-panel">
+        <label for="birth-date-input">Date de naissance</label>
+        <input type="date" id="birth-date-input">
+        <button type="button" id="birth-date-save">Enregistrer</button>
+        <span id="birth-date-status"></span>
+      </div>
+
+      <h3>Relations</h3>
+      <table id="relations-table">
+        <thead>
+          <tr><th>Lien</th><th>Personne</th><th>Source</th><th>Confiance</th><th></th></tr>
+        </thead>
+        <tbody id="relations-body"></tbody>
+      </table>
+
+      <h3>Ajouter / corriger une relation</h3>
+      <form id="add-relation-form">
+        <input type="text" id="other-person-search" placeholder="Nom de l'autre personne...">
+        <ul id="other-person-results"></ul>
+        <input type="hidden" id="other-person-id">
+        <span id="other-person-selected"></span>
+        <select id="relation-kind">
+          <option value="parent_of">est le parent de</option>
+          <option value="child_of">est l'enfant de</option>
+          <option value="grandparent_of">est le grand-père/la grand-mère de</option>
+          <option value="grandchild_of">est le petit-fils/la petite-fille de</option>
+          <option value="siblings">est frère/sœur de</option>
+          <option value="spouses">est en couple avec</option>
+          <option value="aunt_uncle_of">est l'oncle/la tante de</option>
+          <option value="nephew_niece_of">est le neveu/la nièce de</option>
+          <option value="cousins">est cousin/cousine de</option>
+          <option value="sibling_in_law">est beau-frère/belle-sœur de</option>
+          <option value="parent_in_law_of">est le beau-père/la belle-mère de</option>
+          <option value="child_in_law_of">est le beau-fils/la belle-fille de</option>
+          <option value="friends">est ami(e) avec</option>
+        </select>
+        <button type="submit">Confirmer cette relation</button>
+      </form>
+
+      <h3>Indices visuels bruts (photo par photo)</h3>
+      <div id="visual-hints-raw"></div>
+    </div>
+  </section>
+
+  <section id="insights-panel">
+    <h3>Contradictions détectées</h3>
+    <div id="contradictions-list" class="insight-list"></div>
+
+    <h3>Indices visuels forts (non confirmés)</h3>
+    <div id="visual-hints-list" class="insight-list"></div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
