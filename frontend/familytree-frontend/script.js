@@ -327,3 +327,12 @@ async function pollStatus() {
 }
 
 renderInsights();
+
+// --- Logout button ---
+const logoutBtn = document.getElementById("logout-btn");
+logoutBtn.addEventListener("click", () => {
+  // Use OAuth end-session endpoint with post_logout_redirect_uri
+  const logoutUrl = new URL("https://sso.caronboulme.fr/application/o/familly-tree/end-session/");
+  logoutUrl.searchParams.set("post_logout_redirect_uri", `${window.location.origin}/logged-out`);
+  window.location.href = logoutUrl.toString();
+});

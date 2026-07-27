@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Déconnecté - Arbre familial</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .logout-container {
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    background: var(--panel);
+    padding: 3rem 2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+  .logout-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 2rem;
+    color: var(--verified);
+  }
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 1rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .message {
+    color: var(--text-dim);
+    margin: 0 0 2rem;
+    font-size: 1rem;
+  }
+  .reconnect-btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--accent);
+    color: #0c0e13;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    transition: filter 0.2s;
+  }
+  .reconnect-btn:hover {
+    filter: brightness(1.1);
+  }
+  .help-text {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+  <div class="logout-container">
+    <svg class="logout-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+
+    <h1>Vous êtes déconnecté</h1>
+
+    <p class="message">Vous avez été déconnecté avec succès de l'Arbre familial.</p>
+
+    <button class="reconnect-btn" onclick="
+      // Clear all cookies for this domain
+      document.cookie.split(';').forEach(c => {
+        document.cookie = c.trim().split('=')[0] + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;domain=' + window.location.hostname;
+        document.cookie = c.trim().split('=')[0] + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/';
+      });
+      // Force full page reload without cache
+      window.location.href = '/?t=' + Date.now();
+    ">
+      Se reconnecter
+    </button>
+
+    <p class="help-text">
+      Cliquez sur "Se reconnecter" pour accéder à nouveau à l'arbre familial
+    </p>
+  </div>
+</body>
+</html>

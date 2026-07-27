@@ -28,6 +28,7 @@ header {
   justify-content: space-between;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border);
+  gap: 1rem;
   background: var(--panel);
 }
 
@@ -184,4 +185,27 @@ select {
 
 @media (max-width: 1000px) {
   main { grid-template-columns: 1fr; }
+}
+
+#logout-btn {
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+#logout-btn:hover {
+  background: var(--panel-alt);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+#logout-btn svg {
+  display: block;
 }
